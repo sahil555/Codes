@@ -11,6 +11,11 @@ class findLongestConsecutive:
             
             consecutive = 1
             current = i
+
+            if (current - 1) in nums:
+                # If the previous number exists, skip this number to avoid duplicate counting
+                continue
+
             while (current+1) in nums:
                 consecutive += 1
                 current += 1
@@ -57,6 +62,10 @@ class findLongestConsecutive:
             consecutive = 1
             current = i
 
+            if current - 1 in nums_set:
+                # If the previous number exists, skip this number to avoid duplicate counting
+                continue
+
             while current+1 in nums_set:
                 consecutive += 1
                 current += 1
@@ -85,8 +94,8 @@ if __name__ == '__main__':
 
     for nums in user_input:
         print(f"Input: {nums}")
-        # print(f"Longest Consecutive Sequence (O(n^2)): {instance.using_nsquare(nums)}")
-        print(f"Longest Consecutive Sequence (Sorting): {instance.using_sorting(nums)}")
+        print(f"Longest Consecutive Sequence (O(n^2)): {instance.using_nsquare(nums)}")
+        # print(f"Longest Consecutive Sequence (Sorting): {instance.using_sorting(nums)}")
         # print(f"Longest Consecutive Sequence (HashSet): {instance.using_hashset(nums)}")
 
             
